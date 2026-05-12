@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Federal University of Agriculture and Technology Okeho (FUNATO) Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    /* =========================================
+       CSS VARIABLES & RESET
+    ========================================= */
+    :root {
+      --navy:        #0a281e;
+      --navy-mid:    #112240;
+      --blue:        #1A56DB;
+      --blue-light:  #3B82F6;
+      --gold:        #C9A84C;
+      --gold-light:  #F0D080;
+      --cream:       #cca030;
+      --white:       #ffffff;
+      --gray-100:    #f4f1f9;
+      --gray-200:    #E2E8F0;
+      --gray-400:    #94A3B8;
+      --gray-600:    #475569;
+      --gray-800:    #1E293B;
+      --success:     #10B981;
+      --danger:      #EF4444;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md:   0 4px 16px rgba(10,22,40,0.12);
+      --shadow-lg:   0 8px 32px rgba(10,22,40,0.18);
+      --radius:      12px;
+      --radius-sm:   8px;
+      --transition:  0.25s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--gray-800);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =========================================
+       PAGES — show/hide logic
+    ========================================= */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* =========================================
+       NAVBAR
+    ========================================= */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,22,40,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 0 2rem;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .nav-logo {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--navy);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.25);
+    }
+
+    .nav-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-name span { color: var(--gold); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 0.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.875rem; font-weight: 500;
+      padding: 6px 14px; border-radius: 6px;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+    .nav-links a.active { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--blue) !important;
+      color: var(--white) !important;
+      padding: 7px 18px !important;
+      border-radius: 8px !important;
+    }
+    .nav-cta:hover { background: var(--blue-light) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 6px; border: none; background: transparent;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--navy-mid);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+      padding: 1rem 2rem 1.5rem;
+      z-index: 99;
+      flex-direction: column; gap: 4px;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 0.95rem; font-weight: 500; padding: 10px 12px;
+      border-radius: 8px; cursor: pointer; transition: var(--transition);
+    }
+    .mobile-nav a:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+
+    /* =========================================
+       HOME PAGE
+    ========================================= */
+    #home {
+      padding-top: 68px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      background: var(--navy);
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 70% 50%, rgba(26,86,219,0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 60%);
+    }
+
+    /* Subtle grid overlay */
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold-light);
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.6);
+      font-size: 1.05rem; line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      border: none; transition: var(--transition);
+      letter-spacing: 0.02em;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 14px rgba(26,86,219,0.4);
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,86,219,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 4px 14px rgba(201,168,76,0.35);
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* Hero stats */
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 3rem;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* Hero illustration card */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 16px;
+      animation: floatIn 0.8s ease both;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card h3 {
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .course-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .course-row:last-child { border-bottom: none; }
+
+    .course-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .course-info { flex: 1; }
+    .course-info p { color: rgba(255,255,255,0.85); font-size: 0.85rem; font-weight: 500; }
+    .course-info span { color: rgba(255,255,255,0.4); font-size: 0.75rem; }
+
+    .course-badge {
+      font-size: 0.7rem; font-weight: 600;
+      padding: 3px 8px; border-radius: 20px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 5rem 2rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--blue);
+      font-weight: 600; margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700; color: var(--navy);
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--gray-600); font-size: 1rem;
+      line-height: 1.7; max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* Departments grid */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .dept-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.5rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .dept-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .dept-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+
+    .dept-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--navy); margin-bottom: 0.5rem;
+    }
+
+    .dept-card p { color: var(--gray-600); font-size: 0.85rem; line-height: 1.6; }
+
+    .dept-meta {
+      margin-top: 1.25rem;
+      display: flex; gap: 12px;
+    }
+
+    .dept-tag {
+      font-size: 0.72rem; font-weight: 600;
+      color: var(--blue); background: rgba(26,86,219,0.08);
+      padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* Announcements on home */
+    .home-announcements {
+      background: var(--navy);
+      padding: 4rem 2rem;
+    }
+
+    .ann-inner { max-width: 1200px; margin: 0 auto; }
+
+    .ann-slider {
+      position: relative; overflow: hidden;
+      border-radius: 16px;
+      min-height: 200px;
+    }
+
+    .ann-slide {
+      display: none;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2.5rem;
+      animation: slideIn 0.4s ease;
+    }
+
+    .ann-slide.active { display: block; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .ann-slide-tag {
+      font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.08em; font-weight: 700;
+      padding: 4px 12px; border-radius: 20px;
+      display: inline-block; margin-bottom: 1rem;
+    }
+
+    .ann-slide h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .ann-slide p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7; }
+
+    .ann-slide-date {
+      margin-top: 1.25rem;
+      font-size: 0.8rem; color: rgba(255,255,255,0.35);
+    }
+
+    .ann-controls {
+      display: flex; align-items: center; gap: 12px; margin-top: 1.5rem;
+    }
+
+    .ann-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      color: var(--white); cursor: pointer;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition);
+    }
+    .ann-btn:hover { background: var(--blue); }
+
+    .ann-dots { display: flex; gap: 6px; }
+    .ann-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer; transition: var(--transition);
+    }
+    .ann-dot.active { background: var(--gold); width: 20px; border-radius: 3px; }
+
+    /* Footer */
+    .footer {
+      background: var(--gray-800);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+    .footer strong { color: var(--gold); }
+
+    /* =========================================
+       LOGIN PAGE
+    ========================================= */
+    #login {
+      min-height: 100vh;
+      display: none;
+      background: var(--navy);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #login.active { display: flex; }
+
+    #login::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 20%, rgba(26,86,219,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 90% 80%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    }
+
+    .login-card {
+      position: relative; z-index: 2;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 3rem;
+      width: 100%; max-width: 440px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+
+    .login-header { text-align: center; margin-bottom: 2.25rem; }
+
+    .login-logo {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--navy);
+      margin: 0 auto 1rem;
+      box-shadow: 0 0 0 6px rgba(201,168,76,0.15);
+    }
+
+    .login-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .login-header p { color: rgba(255,255,255,0.45); font-size: 0.875rem; }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem; font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1.5px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus { border-color: var(--blue-light); background: rgba(255,255,255,0.09); }
+    .form-input.error { border-color: var(--danger); }
+
+    .form-error {
+      font-size: 0.78rem; color: var(--danger);
+      margin-top: 5px; display: none;
+    }
+    .form-error.visible { display: block; }
+
+    .form-row {
+      display: flex; justify-content: flex-end;
+      margin-bottom: 1.5rem;
+    }
+
+    .forgot-link {
+      font-size: 0.82rem; color: var(--gold);
+      text-decoration: none; cursor: pointer;
+      transition: var(--transition);
+    }
+    .forgot-link:hover { color: var(--gold-light); }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue);
+      color: var(--white);
+      border: none; border-radius: 10px;
+      font-size: 0.95rem; font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(26,86,219,0.4);
+    }
+    .login-btn:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+    .login-hint {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.8rem; color: rgba(255,255,255,0.3);
+    }
+    .login-hint strong { color: rgba(255,255,255,0.55); }
+
+    /* Toast notification */
+    #toast {
+      position: fixed; bottom: 2rem; right: 2rem;
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--white);
+      padding: 14px 20px; border-radius: 12px;
+      font-size: 0.875rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      transform: translateY(80px); opacity: 0;
+      transition: 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      max-width: 320px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* =========================================
+       DASHBOARD PAGE
+    ========================================= */
+    #dashboard {
+      display: none;
+      padding-top: 68px;
+      min-height: 100vh;
+      background: var(--gray-100);
+    }
+    #dashboard.active { display: block; }
+
+    /* Dashboard Header */
+    .dash-header {
+      background: var(--navy);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+
+    .dash-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .dash-header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .student-profile {
+      display: flex; align-items: center; gap: 16px;
+    }
+
+    .avatar {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--white);
+      border: 3px solid rgba(201,168,76,0.4);
+      flex-shrink: 0;
+    }
+
+    .student-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--white);
+    }
+
+    .student-info p { color: rgba(255,255,255,0.5); font-size: 0.85rem; margin-top: 2px; }
+
+    .student-badges {
+      display: flex; gap: 8px; margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .badge-blue { background: rgba(26,86,219,0.3); color: var(--blue-light); }
+    .badge-gold { background: rgba(201,168,76,0.2); color: var(--gold-light); }
+    .badge-green { background: rgba(16,185,129,0.2); color: #6EE7B7; }
+
+    .dash-header-actions {
+      display: flex; gap: 10px; align-items: center;
+    }
+
+    .dash-icon-btn {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; color: var(--white);
+      font-size: 1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--transition); position: relative;
+    }
+    .dash-icon-btn:hover { background: rgba(255,255,255,0.14); }
+
+    .notif-dot {
+      position: absolute; top: 6px; right: 6px;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .logout-btn {
+      background: rgba(239,68,68,0.15);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #FCA5A5;
+      padding: 8px 16px; border-radius: 8px;
+      font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .logout-btn:hover { background: rgba(239,68,68,0.25); }
+
+    /* Dashboard grid */
+    .dash-grid {
+      max-width: 1200px; margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto;
+      gap: 20px;
+    }
+
+    /* Cards */
+    .dash-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 0.72rem; text-transform: uppercase;
+      letter-spacing: 0.08em; font-weight: 700;
+      color: var(--gray-400);
+      margin-bottom: 1.25rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .card-title::before {
+      content: ''; width: 3px; height: 14px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    /* GPA card */
+    .gpa-ring {
+      width: 100px; height: 100px;
+      margin: 0 auto 1rem;
+      position: relative;
+    }
+
+    .gpa-ring svg { transform: rotate(-90deg); }
+
+    .gpa-ring circle {
+      fill: none;
+      cx: 50; cy: 50; r: 40;
+      stroke-width: 8;
+    }
+
+    .gpa-ring .track { stroke: var(--gray-200); }
+    .gpa-ring .fill {
+      stroke: url(#gpaGrad);
+      stroke-linecap: round;
+      stroke-dasharray: 251;
+      stroke-dashoffset: 50;
+      transition: stroke-dashoffset 1s ease;
+    }
+
+    .gpa-value {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700;
+      color: var(--navy);
+    }
+
+    .info-rows { display: flex; flex-direction: column; gap: 10px; }
+
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: var(--gray-600); font-size: 0.85rem; }
+    .info-row span:last-child { font-size: 0.85rem; font-weight: 600; color: var(--navy); }
+
+    /* Courses card */
+    .courses-card { grid-column: 1 / 3; }
+
+    .course-list { list-style: none; }
+
+    .course-item {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .course-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .course-header:hover { background: var(--gray-100); }
+
+    .course-left { display: flex; align-items: center; gap: 12px; }
+
+    .course-color {
+      width: 10px; height: 36px; border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .course-name {
+      font-size: 0.9rem; font-weight: 600; color: var(--navy);
+    }
+    .course-code { font-size: 0.75rem; color: var(--gray-400); margin-top: 1px; }
+
+    .course-right { display: flex; align-items: center; gap: 12px; }
+
+    .grade-chip {
+      font-size: 0.8rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 20px;
+      background: var(--gray-100); color: var(--navy);
+    }
+
+    .chevron {
+      color: var(--gray-400); font-size: 0.8rem;
+      transition: transform 0.25s ease;
+    }
+    .course-item.open .chevron { transform: rotate(180deg); }
+
+    .course-details {
+      display: none;
+      background: var(--gray-100);
+      padding: 14px 16px 14px 42px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .course-item.open .course-details { display: block; }
+
+    .course-details p { font-size: 0.82rem; color: var(--gray-600); margin-bottom: 6px; }
+    .course-details strong { color: var(--navy); }
+
+    .progress-bar-wrap {
+      background: var(--gray-200); border-radius: 4px;
+      height: 6px; margin-top: 10px; overflow: hidden;
+    }
+    .progress-bar { height: 100%; border-radius: 4px; }
+
+    /* Timetable */
+    .timetable-card { grid-column: 1 / 4; }
+
+    .timetable {
+      display: grid;
+      grid-template-columns: 80px repeat(5, 1fr);
+      gap: 1px;
+      background: var(--gray-200);
+      border-radius: 10px; overflow: hidden;
+      font-size: 0.8rem;
+    }
+
+    .tt-cell {
+      background: var(--white);
+      padding: 10px 12px;
+      min-height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+
+    .tt-header {
+      background: var(--navy);
+      color: rgba(255,255,255,0.6);
+      font-weight: 600; font-size: 0.72rem;
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+
+    .tt-time { color: var(--gray-400); font-size: 0.72rem; font-weight: 600; }
+
+    .tt-class {
+      border-radius: 6px;
+      font-size: 0.75rem; font-weight: 600;
+      padding: 6px 8px;
+      width: 100%;
+      line-height: 1.4;
+    }
+
+    /* Announcements */
+    .ann-card { grid-column: 3 / 4; grid-row: 1 / 3; }
+
+    .dash-ann-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .dash-ann-item {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid;
+      background: var(--gray-100);
+    }
+
+    .dash-ann-item h4 { font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .dash-ann-item p { font-size: 0.78rem; color: var(--gray-600); line-height: 1.5; }
+    .dash-ann-item .ann-date { font-size: 0.7rem; color: var(--gray-400); margin-top: 6px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .dash-grid { grid-template-columns: 1fr 1fr; }
+      .courses-card { grid-column: 1 / 3; }
+      .ann-card { grid-column: 1 / 2; grid-row: auto; }
+      .timetable-card { grid-column: 1 / 3; }
+    }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; }
+      .nav-links.open { display: flex; } /* won't show in mobile nav, just guard */
+
+      .hero-content { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual { display: none; }
+      .hero-stats { gap: 1.25rem; flex-wrap: wrap; }
+
+      .dash-grid { grid-template-columns: 1fr; padding: 1.25rem; }
+      .courses-card, .ann-card, .timetable-card { grid-column: auto; }
+
+      .timetable {
+        grid-template-columns: 60px repeat(5, 1fr);
+        font-size: 0.65rem;
+      }
+      .tt-cell { padding: 6px 4px; min-height: 44px; }
+      .tt-class { font-size: 0.62rem; padding: 4px; }
+
+      .login-card { padding: 2rem 1.5rem; }
+      .dash-header-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+      .navbar { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <a class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo">FU</div>
+    <span class="nav-name">FUNATO</span>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home'); setActive(this)" class="active">Home</a></li>
+    <li><a onclick="scrollToSection('about'); setActive(this)">About</a></li>
+    <li><a onclick="scrollToSection('departments'); setActive(this)">Departments</a></li>
+    <li><a onclick="scrollToSection('admissions'); setActive(this)">Admissions</a></li>
+    <li><a onclick="scrollToSection('contact'); setActive(this)">Contact</a></li>
+    <li><a class="nav-cta" onclick="showPage('login')">Student Login</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a onclick="showPage('home'); closeMobileNav()">Home</a>
+  <a onclick="scrollToSection('about'); closeMobileNav()">About</a>
+  <a onclick="scrollToSection('departments'); closeMobileNav()">Departments</a>
+  <a onclick="scrollToSection('admissions'); closeMobileNav()">Admissions</a>
+  <a onclick="scrollToSection('contact'); closeMobileNav()">Contact</a>
+  <a onclick="showPage('login'); closeMobileNav()">Student Login</a>
+</div>
+
+<!-- ===================== HOME PAGE ===================== -->
+<div class="page active" id="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+
+      <div class="hero-text">
+        <div class="hero-badge">Est. 1892 · Research University</div>
+        <h1 class="hero-title">
+          Where Knowledge<br>Meets <em>Purpose</em>
+        </h1>
+        <p class="hero-sub">
+          Federal University of Agriculture and Technology Okeho (FUNATO) offers world-class education across diverse faculties, empowering students to lead, innovate, and inspire.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('login')">Access Portal ›</button>
+          <button class="btn btn-outline" onclick="scrollToSection('departments')">Explore Programmes</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">28K+</div><div class="stat-label">Students</div></div>
+          <div class="stat"><div class="stat-num">95%</div><div class="stat-label">Employment</div></div>
+          <div class="stat"><div class="stat-num">#7</div><div class="stat-label">National Rank</div></div>
+          <div class="stat"><div class="stat-num">142</div><div class="stat-label">Countries</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <h3>Your Courses This Semester</h3>
+          <div class="course-row">
+            <div class="course-dot" style="background:#3B82F6"></div>
+            <div class="course-info"><p>Advanced Mathematics</p><span>MAT 401 · Dr. Chen</span></div>
+            <span class="course-badge" style="background:rgba(59,130,246,0.15);color:#93C5FD">Active</span>
+          </div>
+          <div class="course-row">
+            <div class="course-dot" style="background:#10B981"></div>
+            <div class="course-info"><p>Molecular Biology</p><span>BIO 310 · Dr. Osei</span></div>
+            <span class="course-badge" style="background:rgba(16,185,129,0.15);color:#6EE7B7">Active</span>
+          </div>
+          <div class="course-row">
+            <div class="course-dot" style="background:#F59E0B"></div>
+            <div class="course-info"><p>Philosophy of Science</p><span>PHI 220 · Prof. Mbeki</span></div>
+            <span class="course-badge" style="background:rgba(245,158,11,0.15);color:#FCD34D">Active</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>📢 Latest Announcement</h3>
+          <p style="color:rgba(255,255,255,0.7);font-size:0.85rem;line-height:1.6">
+            Spring semester exam timetable is now available. Check your student dashboard for your personalised schedule.
+          </p>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.75rem;margin-top:10px">Posted · 2 hours ago</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <p class="section-label">About FUNATO</p>
+    <h2 class="section-title">130 Years of Academic Excellence</h2>
+    <p class="section-sub">
+      Founded in 1892, Federal University of Agriculture and Technology Okeho (FUNATO) has grown into one of the region's leading agricultural and technological research institutions. We are committed to fostering critical thinking, innovation, and community impact.
+    </p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px">
+      <div class="dept-card" style="text-align:center">
+        <div class="dept-icon" style="background:rgba(26,86,219,0.1);margin:0 auto">🏛️</div>
+        <h3>Our Mission</h3>
+        <p>To advance knowledge and educate students who will make a difference in the world.</p>
+      </div>
+      <div class="dept-card" style="text-align:center">
+        <div class="dept-icon" style="background:rgba(16,185,129,0.1);margin:0 auto">🌍</div>
+        <h3>Global Reach</h3>
+        <p>Partnerships with 200+ institutions across 60 countries for exchange and research.</p>
+      </div>
+      <div class="dept-card" style="text-align:center">
+        <div class="dept-icon" style="background:rgba(245,158,11,0.1);margin:0 auto">🔬</div>
+        <h3>Research</h3>
+        <p>£180M annual research budget funding breakthroughs in science, medicine & society.</p>
+      </div>
+      <div class="dept-card" style="text-align:center">
+        <div class="dept-icon" style="background:rgba(239,68,68,0.1);margin:0 auto">🏆</div>
+        <h3>Rankings</h3>
+        <p>Consistently ranked in the top 10 nationally and top 50 globally by QS & THE.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Departments -->
+  <section class="section" id="departments" style="background:var(--white);max-width:100%;padding:5rem 0">
+    <div style="max-width:1200px;margin:0 auto;padding:0 2rem">
+      <p class="section-label">Faculties & Departments</p>
+      <h2 class="section-title">Find Your Calling</h2>
+      <p class="section-sub">From pure sciences to creative arts — discover the programme that shapes your future.</p>
+      <div class="dept-grid">
+        <div class="dept-card">
+          <div class="dept-icon" style="background:rgba(26,86,219,0.1)">💻</div>
+          <h3>Cyber Security</h3>
+          <p>AI, software engineering, cybersecurity, and data science programmes at the frontier of technology.</p>
+          <div class="dept-meta"><span class="dept-tag">4,200 students</span><span class="dept-tag">BSc · MSc · PhD</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon" style="background:rgba(16,185,129,0.1)">🧬</div>
+          <h3>Life Sciences</h3>
+          <p>Biology, genetics, neuroscience, and biomedical research in state-of-the-art laboratories.</p>
+          <div class="dept-meta"><span class="dept-tag">3,100 students</span><span class="dept-tag">BSc · MSc · PhD</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon" style="background:rgba(245,158,11,0.1)">⚖️</div>
+          <h3>Law & Governance</h3>
+          <p>International law, human rights, corporate law, and public policy for tomorrow's legal leaders.</p>
+          <div class="dept-meta"><span class="dept-tag">2,800 students</span><span class="dept-tag">LLB · LLM</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon" style="background:rgba(139,92,246,0.1)">📊</div>
+          <h3>Business & Economics</h3>
+          <p>Finance, management, entrepreneurship, and economics for a dynamic global economy.</p>
+          <div class="dept-meta"><span class="dept-tag">5,600 students</span><span class="dept-tag">BSc · MBA · PhD</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon" style="background:rgba(239,68,68,0.1)">🎨</div>
+          <h3>Arts & Humanities</h3>
+          <p>Literature, philosophy, history, fine arts, and cultural studies in a vibrant creative environment.</p>
+          <div class="dept-meta"><span class="dept-tag">2,400 students</span><span class="dept-tag">BA · MA · PhD</span></div>
+        </div>
+        <div class="dept-card">
+          <div class="dept-icon" style="background:rgba(20,184,166,0.1)">⚕️</div>
+          <h3>Medicine & Health</h3>
+          <p>MBChB, nursing, pharmacy, and public health — training compassionate healthcare professionals.</p>
+          <div class="dept-meta"><span class="dept-tag">3,800 students</span><span class="dept-tag">MBChB · MSc</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admissions -->
+  <section class="section" id="admissions">
+    <p class="section-label">Join FUNATO</p>
+    <h2 class="section-title">Admissions</h2>
+    <p class="section-sub">Applications for the 2025/26 academic year are now open. Begin your journey today.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px">
+      <div class="dept-card">
+        <div class="dept-icon" style="background:rgba(26,86,219,0.1)">📋</div>
+        <h3>Undergraduate</h3>
+        <p>Applications open November 1st. UCAS entry. Interview-based selection for competitive programmes.</p>
+        <div style="margin-top:1.25rem"><button class="btn btn-primary" style="font-size:0.82rem;padding:10px 20px">Apply Now</button></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon" style="background:rgba(201,168,76,0.1)">🎓</div>
+        <h3>Postgraduate</h3>
+        <p>Rolling admissions for most programmes. Scholarship deadlines: January 31st.</p>
+        <div style="margin-top:1.25rem"><button class="btn btn-gold" style="font-size:0.82rem;padding:10px 20px">Learn More</button></div>
+      </div>
+      <div class="dept-card">
+        <div class="dept-icon" style="background:rgba(16,185,129,0.1)">💰</div>
+        <h3>Scholarships</h3>
+        <p>Over £12M in scholarships awarded annually. Merit-based, need-based, and subject-specific awards.</p>
+        <div style="margin-top:1.25rem"><button class="btn btn-outline" style="font-size:0.82rem;padding:10px 20px;color:var(--navy);border-color:var(--gray-300)">View Awards</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Announcements Slider -->
+  <div class="home-announcements">
+    <div class="ann-inner">
+      <p class="section-label" style="color:var(--gold)">Latest News</p>
+      <h2 class="section-title" style="color:var(--white);margin-bottom:2rem">Announcements</h2>
+      <div class="ann-slider" id="annSlider">
+        <div class="ann-slide active">
+          <span class="ann-slide-tag" style="background:rgba(26,86,219,0.3);color:#93C5FD">Academic</span>
+          <h3>Spring 2025 Examination Timetable Released</h3>
+          <p>The spring semester examination timetable has been published on the student portal. Students are advised to check their personal timetable for dates, times, and venue assignments.</p>
+          <p class="ann-slide-date">📅 May 8, 2025</p>
+        </div>
+        <div class="ann-slide">
+          <span class="ann-slide-tag" style="background:rgba(201,168,76,0.2);color:#FCD34D">Scholarships</span>
+          <h3>FUNATO Excellence Scholarship — Now Accepting Applications</h3>
+          <p>The prestigious FUNATO Excellence Scholarship is now open for applications. Awards of up to £8,000 per year are available for outstanding students demonstrating academic and community achievement.</p>
+          <p class="ann-slide-date">📅 May 6, 2025</p>
+        </div>
+        <div class="ann-slide">
+          <span class="ann-slide-tag" style="background:rgba(16,185,129,0.2);color:#6EE7B7">Events</span>
+          <h3>Annual Research Symposium — Call for Papers</h3>
+          <p>The 32nd Annual FUNATO Research Symposium will be held on June 14–16. Faculty and postgraduate students are invited to submit abstracts by May 25th for oral or poster presentations.</p>
+          <p class="ann-slide-date">📅 May 3, 2025</p>
+        </div>
+        <div class="ann-slide">
+          <span class="ann-slide-tag" style="background:rgba(239,68,68,0.2);color:#FCA5A5">Campus</span>
+          <h3>Library Extended Hours During Exam Period</h3>
+          <p>The Main Library and Science Library will operate extended hours (08:00–02:00) from May 12th through June 6th to support students during the examination period.</p>
+          <p class="ann-slide-date">📅 May 1, 2025</p>
+        </div>
+      </div>
+      <div class="ann-controls">
+        <button class="ann-btn" onclick="prevSlide()">‹</button>
+        <button class="ann-btn" onclick="nextSlide()">›</button>
+        <div class="ann-dots" id="annDots"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Contact Us</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:2rem">
+      <div class="dept-card"><div class="dept-icon" style="background:rgba(26,86,219,0.1)">📍</div><h3>Address</h3><p>Okeho, Kajola Local Government, Oyo State, Nigeria</p></div>
+      <div class="dept-card"><div class="dept-icon" style="background:rgba(16,185,129,0.1)">📞</div><h3>Phone</h3><p>08052210545</p></div>
+      <div class="dept-card"><div class="dept-icon" style="background:rgba(201,168,76,0.1)">✉️</div><h3>Email</h3><p>saheedbolu25@gmail.com</p></div>
+      <div class="dept-card"><div class="dept-icon" style="background:rgba(139,92,246,0.1)">💬</div><h3>Live Chat</h3><p>Available via the student portal, Mon–Fri, 08:00–20:00.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 <strong>Federal University of Agriculture and Technology Okeho (FUNATO)</strong>. All rights reserved. &nbsp;·&nbsp; Privacy Policy &nbsp;·&nbsp; Accessibility</p>
+  </footer>
+
+</div><!-- /#home -->
+
+
+<!-- ===================== LOGIN PAGE ===================== -->
+<div class="page" id="login">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">AU</div>
+      <h2>Student Portal</h2>
+      <p>Sign in to access your dashboard</p>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="username">Student ID / Username</label>
+        <input class="form-input" id="username" type="text" placeholder="e.g. jsmith2025" autocomplete="username"/>
+        <span class="form-error" id="usernameErr">Please enter your Student ID or username.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" id="password" type="password" placeholder="Enter your password" autocomplete="current-password"/>
+        <span class="form-error" id="passwordErr">Password must be at least 6 characters.</span>
+      </div>
+      <div class="form-row">
+        <a class="forgot-link" onclick="showForgotForm()">Forgot Password?</a>
+      </div>
+      <button class="login-btn" onclick="handleLogin()">Sign In to Portal</button>
+      <p class="login-hint">Demo credentials — ID: <strong>student</strong> &nbsp;|&nbsp; Password: <strong>123456</strong></p>
+    </div>
+
+    <!-- Forgot Password Form -->
+    <div id="forgotForm" style="display:none">
+      <p style="color:rgba(255,255,255,0.6);font-size:0.875rem;margin-bottom:1.5rem;line-height:1.6">
+        Enter your registered email address and we'll send a password reset link.
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="resetEmail">Email Address</label>
+        <input class="form-input" id="resetEmail" type="email" placeholder="your@email.ac.uk"/>
+        <span class="form-error" id="resetEmailErr">Please enter a valid email address.</span>
+      </div>
+      <button class="login-btn" onclick="handleForgot()">Send Reset Link</button>
+      <p style="text-align:center;margin-top:1.25rem">
+        <a class="forgot-link" onclick="showLoginForm()">← Back to Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== DASHBOARD PAGE ===================== -->
+<div class="page" id="dashboard">
+
+  <!-- Dashboard header -->
+  <div class="dash-header">
+    <div class="dash-header-inner">
+      <div class="student-profile">
+        <div class="avatar">AS</div>
+        <div class="student-info">
+          <h2>AYENI SAHEED ADEBAYO</h2>
+          <p>Matric No: 00419 &nbsp;·&nbsp; Year 1, BSc Cybersecurity</p>
+          <div class="student-badges">
+            <span class="badge badge-blue">Full-Time</span>
+            <span class="badge badge-gold">Dean's List</span>
+            <span class="badge badge-green">Active</span>
+          </div>
+        </div>
+      </div>
+      <div class="dash-header-actions">
+        <button class="dash-icon-btn" title="Notifications" onclick="showToast('📬 You have 3 unread notifications')">
+          🔔<div class="notif-dot"></div>
+        </button>
+        <button class="dash-icon-btn" title="Messages" onclick="showToast('📩 2 new messages in your inbox')">💬</button>
+        <button class="logout-btn" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard grid -->
+  <div class="dash-grid">
+
+    <!-- Profile / GPA card -->
+    <div class="dash-card">
+      <div class="card-title">Academic Standing</div>
+      <div class="gpa-ring">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <defs>
+            <linearGradient id="gpaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#1A56DB"/>
+              <stop offset="100%" style="stop-color:#3B82F6"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="50" cy="50" r="40"/>
+          <circle class="fill" cx="50" cy="50" r="40" id="gpaArc"/>
+        </svg>
+        <div class="gpa-value">3.8</div>
+      </div>
+      <p style="text-align:center;font-size:0.75rem;color:var(--gray-400);margin-bottom:1.25rem">Cumulative GPA</p>
+      <div class="info-rows">
+        <div class="info-row"><span>Programme</span><span>BSc Cyber Security</span></div>
+        <div class="info-row"><span>Year</span><span>1 of 4</span></div>
+        <div class="info-row"><span>Credits Earned</span><span>280 / 360</span></div>
+        <div class="info-row"><span>Advisor</span><span>Dr. Mrs Alade</span></div>
+        <div class="info-row"><span>Status</span><span style="color:var(--success)">✓ Good Standing</span></div>
+      </div>
+    </div>
+
+    <!-- Announcements (right column, spans 2 rows) -->
+    <div class="dash-card ann-card">
+      <div class="card-title">Announcements</div>
+      <div class="dash-ann-list">
+        <div class="dash-ann-item" style="border-color:#3B82F6">
+          <h4>📋 Exam Timetable Published</h4>
+          <p>Your spring examination schedule is available. Check all dates and venues carefully.</p>
+          <p class="ann-date">May 8, 2025</p>
+        </div>
+        <div class="dash-ann-item" style="border-color:#C9A84C">
+          <h4>💰 Scholarship Application Open</h4>
+          <p>FUNATO Excellence Scholarship — applications close June 1st. Log in to apply.</p>
+          <p class="ann-date">May 6, 2025</p>
+        </div>
+        <div class="dash-ann-item" style="border-color:#10B981">
+          <h4>📚 Library Extended Hours</h4>
+          <p>Main Library open until 02:00 during exam period (May 12 – June 6).</p>
+          <p class="ann-date">May 1, 2025</p>
+        </div>
+        <div class="dash-ann-item" style="border-color:#8B5CF6">
+          <h4>🎓 Graduation Ceremony Info</h4>
+          <p>Final-year students: Graduation ceremony registration opens May 20th.</p>
+          <p class="ann-date">Apr 29, 2025</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enrolled Courses card -->
+    <div class="dash-card courses-card">
+      <div class="card-title">Enrolled Courses — Spring 2025</div>
+      <ul class="course-list" id="courseList">
+
+        <li class="course-item open">
+          <div class="course-header" onclick="toggleCourse(this)">
+            <div class="course-left">
+              <div class="course-color" style="background:#3B82F6"></div>
+              <div>
+                <div class="course-name">Advanced Algorithms</div>
+                <div class="course-code">CS 410 · Dr. Chen Wei · Mon & Wed 10:00</div>
+              </div>
+            </div>
+            <div class="course-right">
+              <span class="grade-chip" style="background:rgba(59,130,246,0.1);color:#1D4ED8">A</span>
+              <span class="chevron">▼</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <p><strong>Room:</strong> Engineering Block B, Room 204</p>
+            <p><strong>Credits:</strong> 20 &nbsp;|&nbsp; <strong>Assessment:</strong> 40% Coursework, 60% Exam</p>
+            <p><strong>Progress:</strong> 78% complete</p>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:78%;background:#3B82F6"></div></div>
+          </div>
+        </li>
+
+        <li class="course-item">
+          <div class="course-header" onclick="toggleCourse(this)">
+            <div class="course-left">
+              <div class="course-color" style="background:#10B981"></div>
+              <div>
+                <div class="course-name">Database Systems</div>
+                <div class="course-code">CS 350 · Prof. Adeyemi · Tue & Thu 14:00</div>
+              </div>
+            </div>
+            <div class="course-right">
+              <span class="grade-chip" style="background:rgba(16,185,129,0.1);color:#059669">A-</span>
+              <span class="chevron">▼</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <p><strong>Room:</strong> Computing Centre, Lab 3</p>
+            <p><strong>Credits:</strong> 20 &nbsp;|&nbsp; <strong>Assessment:</strong> 30% Lab, 70% Exam</p>
+            <p><strong>Progress:</strong> 65% complete</p>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:65%;background:#10B981"></div></div>
+          </div>
+        </li>
+
+        <li class="course-item">
+          <div class="course-header" onclick="toggleCourse(this)">
+            <div class="course-left">
+              <div class="course-color" style="background:#F59E0B"></div>
+              <div>
+                <div class="course-name">Software Engineering</div>
+                <div class="course-code">CS 380 · Dr. Kowalski · Fri 09:00–12:00</div>
+              </div>
+            </div>
+            <div class="course-right">
+              <span class="grade-chip" style="background:rgba(245,158,11,0.1);color:#B45309">B+</span>
+              <span class="chevron">▼</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <p><strong>Room:</strong> FUNATO Tower, Room 512</p>
+            <p><strong>Credits:</strong> 20 &nbsp;|&nbsp; <strong>Assessment:</strong> 50% Project, 50% Exam</p>
+            <p><strong>Progress:</strong> 55% complete</p>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:55%;background:#F59E0B"></div></div>
+          </div>
+        </li>
+
+        <li class="course-item">
+          <div class="course-header" onclick="toggleCourse(this)">
+            <div class="course-left">
+              <div class="course-color" style="background:#8B5CF6"></div>
+              <div>
+                <div class="course-name">Machine Learning</div>
+                <div class="course-code">CS 420 · Dr. Ivanova · Wed 14:00 & Fri 14:00</div>
+              </div>
+            </div>
+            <div class="course-right">
+              <span class="grade-chip" style="background:rgba(139,92,246,0.1);color:#6D28D9">A</span>
+              <span class="chevron">▼</span>
+            </div>
+          </div>
+          <div class="course-details">
+            <p><strong>Room:</strong> AI Research Hub, Lab 1</p>
+            <p><strong>Credits:</strong> 20 &nbsp;|&nbsp; <strong>Assessment:</strong> 60% Projects, 40% Exam</p>
+            <p><strong>Progress:</strong> 70% complete</p>
+            <div class="progress-bar-wrap"><div class="progress-bar" style="width:70%;background:#8B5CF6"></div></div>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <!-- Timetable -->
+    <div class="dash-card timetable-card">
+      <div class="card-title">Weekly Timetable</div>
+      <div class="timetable">
+        <!-- Header row -->
+        <div class="tt-cell tt-header"></div>
+        <div class="tt-cell tt-header">Monday</div>
+        <div class="tt-cell tt-header">Tuesday</div>
+        <div class="tt-cell tt-header">Wednesday</div>
+        <div class="tt-cell tt-header">Thursday</div>
+        <div class="tt-cell tt-header">Friday</div>
+        <!-- 09:00 -->
+        <div class="tt-cell tt-time">09:00</div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(245,158,11,0.15);color:#92400E">SW Eng<br>Room 512</div></div>
+        <!-- 10:00 -->
+        <div class="tt-cell tt-time">10:00</div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(59,130,246,0.15);color:#1E40AF">Algorithms<br>Eng B-204</div></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(59,130,246,0.15);color:#1E40AF">Algorithms<br>Eng B-204</div></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <!-- 12:00 -->
+        <div class="tt-cell tt-time">12:00</div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"></div>
+        <!-- 14:00 -->
+        <div class="tt-cell tt-time">14:00</div>
+        <div class="tt-cell"></div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(16,185,129,0.15);color:#065F46">Databases<br>Lab 3</div></div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(139,92,246,0.15);color:#4C1D95">Mach. Learn.<br>AI Hub</div></div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(16,185,129,0.15);color:#065F46">Databases<br>Lab 3</div></div>
+        <div class="tt-cell"><div class="tt-class" style="background:rgba(139,92,246,0.15);color:#4C1D95">Mach. Learn.<br>AI Hub</div></div>
+      </div>
+    </div>
+
+  </div><!-- /.dash-grid -->
+</div><!-- /#dashboard -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // =================================================
+  // PAGE NAVIGATION
+  // =================================================
+
+  /**
+   * Show a named page and hide all others.
+   * @param {string} name - 'home' | 'login' | 'dashboard'
+   */
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(name).classList.add('active');
+
+    // Hide navbar on login page; show on others
+    const nb = document.getElementById('navbar');
+    nb.style.display = (name === 'login') ? 'none' : 'flex';
+
+    window.scrollTo(0, 0);
+    closeMobileNav();
+  }
+
+  /** Smooth-scroll to an in-page section (home page). */
+  function scrollToSection(id) {
+    showPage('home');
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  /** Highlight the active nav link */
+  function setActive(el) {
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+
+  // =================================================
+  // MOBILE NAV
+  // =================================================
+
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+
+
+  // =================================================
+  // LOGIN FORM VALIDATION
+  // =================================================
+
+  /**
+   * Validate login fields and, on success, go to dashboard.
+   * Demo credentials: username = 'student', password = '123456'
+   */
+  function handleLogin() {
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    let valid = true;
+
+    // Validate username
+    if (!username) {
+      showFieldError('username', 'usernameErr', true);
+      valid = false;
+    } else {
+      showFieldError('username', 'usernameErr', false);
+    }
+
+    // Validate password length
+    if (password.length < 6) {
+      showFieldError('password', 'passwordErr', true);
+      valid = false;
+    } else {
+      showFieldError('password', 'passwordErr', false);
+    }
+
+    if (!valid) return;
+
+    // Demo credential check
+    if (username === 'student' && password === '123456') {
+      showPage('dashboard');
+      animateGpaRing();
+    } else {
+      showToast('❌ Invalid credentials. Use student / 123456');
+    }
+  }
+
+  /** Helper to toggle error states on a field. */
+  function showFieldError(inputId, errId, show) {
+    const input = document.getElementById(inputId);
+    const err   = document.getElementById(errId);
+    input.classList.toggle('error', show);
+    err.classList.toggle('visible', show);
+  }
+
+  /** Handle forgot-password form. */
+  function handleForgot() {
+    const email = document.getElementById('resetEmail').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      document.getElementById('resetEmail').classList.add('error');
+      document.getElementById('resetEmailErr').classList.add('visible');
+      return;
+    }
+
+    document.getElementById('resetEmail').classList.remove('error');
+    document.getElementById('resetEmailErr').classList.remove('visible');
+    showLoginForm();
+    showToast('📧 Reset link sent! Check your inbox.');
+  }
+
+  function showForgotForm() {
+    document.getElementById('loginForm').style.display   = 'none';
+    document.getElementById('forgotForm').style.display  = 'block';
+  }
+
+  function showLoginForm() {
+    document.getElementById('forgotForm').style.display  = 'none';
+    document.getElementById('loginForm').style.display   = 'block';
+  }
+
+  /** Allow pressing Enter to submit the login form. */
+  document.getElementById('password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleLogin();
+  });
+
+
+  // =================================================
+  // LOGOUT
+  // =================================================
+
+  function handleLogout() {
+    // Clear form fields for security
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    showPage('home');
+    showToast('👋 You have been signed out.');
+  }
+
+
+  // =================================================
+  // COLLAPSIBLE COURSES
+  // =================================================
+
+  /**
+   * Toggle a course item open/closed.
+   * @param {HTMLElement} header - The .course-header that was clicked
+   */
+  function toggleCourse(header) {
+    const item = header.closest('.course-item');
+    item.classList.toggle('open');
+  }
+
+
+  // =================================================
+  // ANNOUNCEMENT SLIDER
+  // =================================================
+
+  let currentSlide = 0;
+  let slideTimer   = null;
+  const slides     = document.querySelectorAll('.ann-slide');
+  const dotsWrap   = document.getElementById('annDots');
+
+  /** Build dot indicators dynamically based on slide count. */
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'ann-dot' + (i === 0 ? ' active' : '');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  /** Activate a specific slide by index. */
+  function goToSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dotsWrap.children[currentSlide].classList.remove('active');
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add('active');
+    dotsWrap.children[currentSlide].classList.add('active');
+
+    resetTimer();
+  }
+
+  function nextSlide() { goToSlide(currentSlide + 1); }
+  function prevSlide() { goToSlide(currentSlide - 1); }
+
+  function resetTimer() {
+    clearInterval(slideTimer);
+    slideTimer = setInterval(nextSlide, 5000);
+  }
+
+  // Initialise slider
+  buildDots();
+  resetTimer();
+
+
+  // =================================================
+  // GPA RING ANIMATION (dashboard)
+  // =================================================
+
+  /**
+   * Animate the SVG GPA ring to represent 3.8/4.0
+   */
+  function animateGpaRing() {
+    const arc          = document.getElementById('gpaArc');
+    const circumference = 2 * Math.PI * 40; // r=40 → ~251.3
+    const pct          = 3.8 / 4.0;         // 95%
+    const dashoffset   = circumference * (1 - pct);
+
+    arc.style.strokeDasharray  = circumference;
+    arc.style.strokeDashoffset = circumference; // start empty
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        arc.style.transition   = 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)';
+        arc.style.strokeDashoffset = dashoffset;
+      });
+    });
+  }
+
+
+  // =================================================
+  // TOAST NOTIFICATIONS
+  // =================================================
+
+  let toastTimer = null;
+
+  /**
+   * Display a temporary toast message.
+   * @param {string} msg - The message to display
+   */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+
+
+  // =================================================
+  // MISC INIT
+  // =================================================
+
+  // Animate hero elements on load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.hero-text > *').forEach((el, i) => {
+      el.style.opacity    = '0';
+      el.style.transform  = 'translateY(20px)';
+      el.style.transition = `opacity 0.6s ease ${i * 0.12}s, transform 0.6s ease ${i * 0.12}s`;
+      setTimeout(() => {
+        el.style.opacity   = '1';
+        el.style.transform = 'translateY(0)';
+      }, 100);
+    });
+  });
+</script>
+
+</body>
+</html>
